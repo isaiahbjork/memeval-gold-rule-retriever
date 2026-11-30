@@ -29,4 +29,4 @@ for own in y:
   for _ in y:n=f.get(n.get('superseded_by'),n)
   n[0]=max(n[0],(t+3*len({line for line in yours&{*many(own['content'])}if len(line)>4}-rows),t))
 your=sorted(filter(error,y),key=lambda own:-own[0][0])
-json.dump([own['id']for own in your][:10][:max(0,x['budget'].get('maxBeliefs',99)-sum(1 for own in y if every(own)and own.get('pinned')))]*(an>[]and any(5*own[0][0]>=3*max([down[0][0]for down in y if not error(down)and(not own[0][1]or very(down)or'user:universal'in down['scope'])]+[1])for own in your)),open('/output'+a[6:-2]+'out','w'))
+json.dump([own['id']for own in your][:10][:max(0,x['budget'].get('maxBeliefs',99)-sum(1 for own in y if every(own)and own.get('pinned')))]*(an>[]and any(5*own[0][0]>=3*max([down[0][0]for down in y if not error(down)and(not own[0][1]or very(down))]+[1])for own in your)),open('/output'+a[6:-2]+'out','w'))
