@@ -1,26 +1,35 @@
 import glob,json,re
 from difflib import*
-p,=glob.glob('/input/*')
-d=json.load(open(p))
-r=d['request']
-E=d['events']
-W=lambda s:re.findall(r'([^\W_]{1,3}[^\W_]*?)s?(?![^\W_])',s.lower())
-q=W(r['query'])
-V=W(str(E))
-Q=[w for w in q if w not in V]
-U={w for w in q if len(w)>2}-{*W('the are was were been for from and with our you your this that these those how what why when where should would can could does did about any all use using its into has have had tell give please')}
-I={e['id']:e for e in E}
-for e in E:e|=e['attributes'];e[0]=0,0
-G=lambda e:e.get('scope')is None or{*e['scope']}&{*r['scope']}-{'user:universal'}
-C=lambda e:e['owner']==r['user']and e.get('epistemic_status')not in('superseded','archived')and not(e.get('superseded_by')or e.get('resolved_at'))and G(e)
-L=lambda e:C(e)and e.get('type')!='open_question'and not e.get('pinned')
-for e in E:
- if e['owner']==r['user']:
-  n=[W(x)for x in(e.get('aliases')or[])+[e.get('canonical_name')or'']]
-  k=U&{*sum(n,[])}
-  b=10*(any(x and all(w in q or get_close_matches(w,Q,1,.88)for w in x)for x in n)if any(n)else'number'not in q or bool(re.search(r'\d',e['content'])))+3*len(k)
-  c=e
-  for _ in E:c=I.get(c.get('superseded_by'),c)
-  c[0]=max(c[0],(b+3*len({w for w in U&{*W(e['content'])}if len(w)>4}-k),b))
-Y=sorted(filter(L,E),key=lambda e:-e[0][0])
-json.dump([e['id']for e in Y][:10][:max(0,r['budget'].get('maxBeliefs',99)-sum(1 for e in E if C(e)and e.get('pinned')))]*(q>[]and any(5*e[0][0]>=3*max([o[0][0]for o in E if not L(o)and(e[0][1]<1 or G(o)or'user:universal'in o['scope'])]+[1])for e in Y)),open('/output'+p[6:-2]+'out','w'))
+a,=glob.glob('/input/*')
+k=json.load(open(a))
+x=k['request']
+y=k['events']
+many=lambda on:re.findall(r'([^\W_]{1,3}[^\W_]*?)s?(?![^\W_])',on.lower())
+an=many(x['query'])
+b=many(str(y))
+i=[line for line in an if line not in b]
+yours={line for line in an if len(line)>2}-{*many('''the a an and or but if then else when while because so as than that this these those there here where which who
+whom whose what why how all any each every both either neither some many much more most few less least no not none
+nothing something anything everything someone anyone everyone nobody one two three four five six seven eight nine ten
+first second third last next other another same such own only just also too very quite rather almost already still
+yet again ever never always often usually sometimes once twice instead otherwise however therefore thus hence although
+though unless until since before after during within without about above below under over between among through
+across along around against toward towards into onto upon from with by for of in on at to up down out off near far
+I you he she it we they me him her us them my your his its our their mine yours hers ours theirs myself yourself
+himself herself itself ourselves themselves is are was were be been being am have has had having do does did done
+doing will would shall should can could may might must need ought let lets''')}
+t={own['id']:own for own in y}
+for own in y:own|=own['attributes'];own[0]=0,0
+most=lambda own:own.get('scope')==None or{*own['scope']}&{*x['scope']}-{'user:universal'}
+almost=lambda own:own['owner']==x['user']and own.get('epistemic_status')not in('superseded','archived')and not(own.get('superseded_by')or own.get('resolved_at'))and most(own)
+dist=lambda own:almost(own)and own.get('type')!='open_question'and not own.get('pinned')
+for own in y:
+ if own['owner']==x['user']:
+  row=[many(value)for value in(own.get('aliases')or[])+[own.get('canonical_name')or'']]
+  rows=yours&{*sum(row,[])}
+  result=10*(any(value and all(line in an or get_close_matches(line,i,1,.88)for line in value)for value in row)if any(row)else'number'not in an or any(re.findall(r'\d',own['content'])))+3*len(rows)
+  n=own
+  for _ in y:n=t.get(n.get('superseded_by'),n)
+  n[0]=max(n[0],(result+3*len({line for line in yours&{*many(own['content'])}if len(line)>4}-rows),result))
+your=sorted(filter(dist,y),key=lambda own:-own[0][0])
+json.dump([own['id']for own in your][:10][:max(0,x['budget'].get('maxBeliefs',99)-sum(1 for own in y if almost(own)and own.get('pinned')))]*(an>[]and any(5*own[0][0]>=3*max([down[0][0]for down in y if not dist(down)and(own[0][1]<1 or most(down)or'user:universal'in down['scope'])]+[1])for own in your)),open('/output'+a[6:-2]+'out','w'))
