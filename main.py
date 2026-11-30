@@ -1,13 +1,10 @@
 import glob,json,re
 from difflib import*
 c,=glob.glob('/input/*')
-j=json.load(open(c))
-x=j['request']
-y=j['events']
+(_,y),(_,x)=sorted(json.load(open(c)).items())
 many=lambda on:re.findall(r'([^\W_]{1,3}[^\W_]*?)s?(?![^\W_])',on.lower())
 an=many(x['query'])
-source=many(str(y))
-i=[lines for lines in an if lines not in source]
+i={*an}-{*many(str(y))}
 yours={lines for lines in an if len(lines)>2}-{*many('''the a an and or but if then else when while because so as than that this these those there here where which who
 whom whose what why how all any each every both either neither some many much more most few less least no not none
 nothing something anything everything someone anyone everyone nobody one two three four five six seven eight nine ten
