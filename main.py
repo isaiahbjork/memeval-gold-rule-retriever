@@ -21,7 +21,7 @@ doing will would shall should can could may might must need ought let lets''')}
 f={own['id']:own for own in y}
 for own in y:own|=own['attributes'];own[0]=0,0
 most=lambda own:own.get('scope')==None or{*own['scope']}&{*x['scope']}-{'user:universal'}
-every=lambda own:own['owner']==x['user']and own.get('epistemic_status')not in('superseded','archived')and not(own.get('superseded_by')or own.get('resolved_at'))and most(own)
+every=lambda own:own['owner']==x['user']and not(own.get('epistemic_status')in('superseded','archived')or own.get('superseded_by')or own.get('resolved_at'))and most(own)
 dist=lambda own:every(own)and own.get('type')!='open_question'and not own.get('pinned')
 for own in y:
  if own['owner']==x['user']:
@@ -32,4 +32,4 @@ for own in y:
   for _ in y:n=f.get(n.get('superseded_by'),n)
   n[0]=max(n[0],(result+3*len({lines for lines in yours&{*many(own['content'])}if len(lines)>4}-rows),result))
 your=sorted(filter(dist,y),key=lambda own:-own[0][0])
-json.dump([own['id']for own in your][:10][:max(0,x['budget'].get('maxBeliefs',99)-sum(1 for own in y if every(own)and own.get('pinned')))]*(an>[]and any(5*own[0][0]>=3*max([down[0][0]for down in y if not dist(down)and(own[0][1]<1 or most(down)or'user:universal'in down['scope'])]+[1])for own in your)),open('/output'+c[6:-2]+'out','w'))
+json.dump([own['id']for own in your][:10][:max(0,x['budget'].get('maxBeliefs',99)-sum(1 for own in y if every(own)and own.get('pinned')))]*(an>[]and any(5*own[0][0]>=3*max([down[0][0]for down in y if not dist(down)and(not own[0][1]or most(down)or'user:universal'in down['scope'])]+[1])for own in your)),open('/output'+c[6:-2]+'out','w'))
