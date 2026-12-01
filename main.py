@@ -2,7 +2,7 @@ import glob,json,re
 from difflib import*
 c,=glob.glob('/input/*')
 y,x=json.load(open(c)).values()
-many=lambda o:re.findall(r'([^\W_]{1,3}[^\W_]*?)s?(?![^\W_])',o.lower())
+many=lambda o:re.findall(r'([a-z\d]+?)s?(?![a-z\d])',o.lower())
 may=many(x['query'])
 g={*may}-{*many(str(y))}
 f={line for line in may if len(line)>2}-{*many('''the a an and or but if then else when while because so as than that this these those there here where which who
