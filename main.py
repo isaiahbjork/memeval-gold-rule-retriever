@@ -17,7 +17,7 @@ himself herself itself ourselves themselves is are was were be been being am hav
 doing will would shall should can could may might must need ought let lets''')}
 y=[own for own in y if own['owner']==x['user']]
 j={own['id']:own for own in y}
-for own in y:own|=own['attributes'];own[0]=0,0;own[1]=own.get('scope')==None or{*own['scope']}&{*x['scope']}-{'user:universal'};own[3]=own[1]and not(own.get('epistemic_status')=='archived'or own.get('superseded_by')or own.get('resolved_at')or own.get('type')=='open_question'or own.get('pinned'))
+for own in y:own|=own['attributes'];own[0]=0,0;own[1]=own.get('scope')==None or{*own['scope']}&{*x['scope']}-{'user:universal'};own[3]=own[1]and not('archived'in own.values()or'open_question'in own.values()or own.get('pinned'))
 for own in y:
  row=[many(value)for value in(own.get('aliases')or[])+[own.get('canonical_name')or'']]
  t=10*(any(value and all(line in may or get_close_matches(line,g,1,.88)for line in value)for value in row)if any(row)else'number'not in may or any(re.findall(r'\d',own['content'])))+3*len(f&{*sum(row,[])})
