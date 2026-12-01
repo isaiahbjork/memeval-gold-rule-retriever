@@ -20,9 +20,9 @@ j={own['id']:own for own in y}
 for own in y:own|=own['attributes'];own[0]=0;own[1]={*own.get('scope',[0])}&{*x['scope'],0}-{'user:universal'};own[3]=own[1]and not('archived'in own.values()or'open_question'in own.values()or own.get('pinned'))
 for own in y:
  row=[many(value)for value in(own.get('aliases')or[])+[own.get('canonical_name')or'']]
- t=3*(any(value and all(line in may or get_close_matches(line,g,1,.88)for line in value)for value in row)if any(row)else'number'not in may or any(re.findall(r'\d',own['content'])))+len(f&{*sum(row,[])})
+ t=3*(any(all(line in may or get_close_matches(line,g,1,.88)for line in value)for value in row)if own['attributes']else'number'not in may or any(re.findall(r'\d',own['content'])))+len(f&{*sum(row,[])})
  n=own
  for _ in y:n=j.get(n.get('superseded_by'),n)
- n[0]=max(n[0],t+len({line for line in f&{*many(own['content'])}if len(line)>4}))
+ n[0]=max(n[0],t+len({line for line in f&{*many(own['content'])}if line[4:]}))
 y.sort(key=lambda own:-own[0]*(own[3]and 5or own[1]and 3or 1))
-json.dump([own['id']for own in y if own[3]][:10]*(x['budget'].get('maxBeliefs',99)>sum(1 for own in y if own[1]and own.get('pinned'))and any(own[3]==1<=own[0]for own in y[:1])),open('/output'+c[6:-2]+'out','w'))
+json.dump([own['id']for own in y if own[3]][:10]*(min(x['budget'].values())>sum(1 for own in y if own[1]and own.get('pinned'))and any(own[3]==1<=own[0]for own in y[:1])),open('/output'+c[6:-2]+'out','w'))
