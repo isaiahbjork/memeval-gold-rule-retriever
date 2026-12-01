@@ -17,13 +17,12 @@ himself herself itself ourselves themselves is are was were be been being am hav
 doing will would shall should can could may might must need ought let lets''')}
 y=[own for own in y if own['owner']==x['user']]
 j={own['id']:own for own in y}
-for own in y:own|=own['attributes'];own[0]=0,0;own[1]=own.get('scope')==None or{*own['scope']}&{*x['scope']}-{'user:universal'};own[2]=own[1]and not(own.get('epistemic_status')in('superseded','archived')or own.get('superseded_by')or own.get('resolved_at'));own[3]=own[2]and own.get('type')!='open_question'and not own.get('pinned')
+for own in y:own|=own['attributes'];own[0]=0,0;own[1]=own.get('scope')==None or{*own['scope']}&{*x['scope']}-{'user:universal'};own[3]=own[1]and not(own.get('epistemic_status')=='archived'or own.get('superseded_by')or own.get('resolved_at')or own.get('type')=='open_question'or own.get('pinned'))
 for own in y:
  row=[many(value)for value in(own.get('aliases')or[])+[own.get('canonical_name')or'']]
- rows=f&{*sum(row,[])}
- t=10*(any(value and all(line in may or get_close_matches(line,g,1,.88)for line in value)for value in row)if any(row)else'number'not in may or any(re.findall(r'\d',own['content'])))+3*len(rows)
+ t=10*(any(value and all(line in may or get_close_matches(line,g,1,.88)for line in value)for value in row)if any(row)else'number'not in may or any(re.findall(r'\d',own['content'])))+3*len(f&{*sum(row,[])})
  n=own
  for _ in y:n=j.get(n.get('superseded_by'),n)
- n[0]=max(n[0],(t+3*len({line for line in f&{*many(own['content'])}if len(line)>4}-rows),t))
+ n[0]=max(n[0],(t+3*len({line for line in f&{*many(own['content'])}if len(line)>4}),t))
 y.sort(key=lambda own:-own[0][0])
-json.dump([own['id']for own in y if own[3]][:10][:max(0,x['budget'].get('maxBeliefs',99)-sum(1 for own in y if own[2]and own.get('pinned')))]*(may>[]and any(5*own[0][0]>=3*max([an[0][0]for an in y if not an[3]and(not own[0][1]or an[1])]+[1])for own in y if own[3])),open('/output'+c[6:-2]+'out','w'))
+json.dump([own['id']for own in y if own[3]][:10]*(x['budget'].get('maxBeliefs',99)>sum(1 for own in y if own[1]and own.get('pinned'))and may>[]and any(5*own[0][0]>3*max([an[0][0]for an in y if not an[3]and(not own[0][1]or an[1])]+[1])for own in y if own[3])),open('/output'+c[6:-2]+'out','w'))
