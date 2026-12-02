@@ -4,7 +4,7 @@ from json import*
 from re import*
 c,=glob('/input/*')
 y,x=load(open(c)).values()
-many=lambda o:findall(r'([a-z\d]+?)s?(?![a-z\d])',o.lower())
+many=lambda o:findall(r'([a-z\d]+?)(?:ed|ing|s)?(?![a-z\d])',o.lower())
 may=many(x['query'])
 g={*may}-{*many(str(y))}
 f={line for line in may if line[2:]}-{'the','with'}
